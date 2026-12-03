@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="<?= asset('css/icons.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/bootstrap.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/global.css') ?>">
+    <link rel="stylesheet" href="<?= asset('css/login.css') ?>">
+</head>
+
+<body>
+    <?php require_once __DIR__ . "/../shared/components/navbar.php" ?>
+
+    <div id="Login" class="py-5">
+        <div class="content">
+            <form action="<?= route('/auth/login') ?>" method="POST">
+                <?= showSessionMsg('bannedAccount') ?>
+                <h2 class="text-center mb-4">Welcome back</h2>
+                <?= showSessionMsg('successfully') ?>
+                <div class="mb-4">
+                    <label for="Email" class="form-label">Email :</label>
+                    <input type="text" class="form-control" value="<?= old('email') ?>" name="email" id="Email" placeholder="name@example.com">
+                    <?= showError('email') ?>
+                </div>
+                <div class="mb-4">
+                    <label for="Password" class="form-label">Password :</label>
+                    <div class="password_icon position-relative">
+                        <i class="fa-solid fa-eye" onclick="togglePassword(this)"></i>
+                        <input type="password" class="form-control" value="<?= old('password') ?>" name="password" id="Password" placeholder="••••••••">
+                    </div>
+                    <?= showError('password') ?>
+                </div>
+                <?= showSessionMsg('invalidAccount') ?>
+                <button class="btn w-100 mb-4">Login</button>
+            </form>
+            <p class="text-center mb-0">Don't have an account?<a class="ms-2" href="<?= route("/auth/register") ?>">Register</a></p>
+        </div>
+    </div>
+
+    <script src="<?= asset('js/bootstrap.js') ?>"></script>
+    <script src="<?= asset('js/jquery.js') ?>"></script>
+    <script src="<?= asset('js/activeNavLinks.js') ?>"></script>
+
+
+</body>
+
+</html>

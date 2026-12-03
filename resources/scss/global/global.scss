@@ -1,0 +1,288 @@
+@use "mixins" as *;
+
+html {
+    &::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    &::-webkit-scrollbar-track {
+            background: #fffdfd;
+    }
+
+    &::-webkit-scrollbar-thumb {
+            background: #cdbdd8;
+        border-radius: 10px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: #a895b6;
+    }
+}
+
+body {
+    background:
+        radial-gradient(ellipse 900px 500px at 15% -10%, rgba(#efd8e3, .55), transparent 60%),
+        #f8f5fa;
+    background-repeat: no-repeat;
+    min-height: 100dvh;
+    overflow-x: hidden;
+}
+
+nav.navbar {
+    border-bottom: 1px solid #e5d5e8;
+    padding: 0;
+
+    .dropdown-menu {
+        background-color: #fffdfd;
+        @include position ($t: 100%, $l: 50%, $z: 100);
+        transform: translateX(-50%);
+        @include area($w: 100%);
+    }
+
+    .navbar-brand {
+        width: 8%;
+
+        @include responsive(350) {
+            width: 20%;
+        }
+
+        @include responsive(650) {
+            width: 15%;
+        }
+
+        @include responsive(850) {
+            width: 12%;
+        }
+
+        @include responsive(1050) {
+            width: 8%;
+        }
+    }
+
+    .navbar-toggler {
+        border-color: #cdbdd8;
+        width: 45px;
+        height: 40px;
+        box-shadow: none;
+        padding: 0;
+
+        .middle {
+            width: 80%;
+            margin: auto;
+            display: block;
+            background-color: #cdbdd8;
+            height: 2px;
+            position: relative;
+        }
+    }
+
+    .navbar-nav {
+        @include responsive(350) {
+            @include flex(center, center);
+        }
+
+        .nav-item {
+            .nav-link {
+                position: relative;
+                border: 1px solid #fffdfd;
+                background-color: #fffdfd;
+                padding: 10px 20px 9px;
+                height: fit-content;
+                color: #4b4655;
+                transition: all .3s;
+                font-weight: 600;
+                font-size: 14px;
+                border-top-left-radius: 8px;
+                border-top-right-radius: 8px;
+
+                &::before {
+                    @include createEle(7px, 7px);
+                    @include position($t: 5px, $l: 5px);
+                    background: radial-gradient(circle at 35% 30%, #efd8e3, #cdbdd8);
+                    border-radius: 100%;
+                    transition: all .3s;
+                }
+
+                &:hover,
+                &.active {
+                    background-color: #dce9df;
+                    color: #4b4655;
+                }
+
+                &.active::before,
+                &:hover::before {
+                    background: radial-gradient(circle at 35% 30%, #fff, #cdbdd8);
+                }
+            }
+
+            button.btn {
+                background-color: #dce9df;
+                transition: all .3s;
+                font-weight: 600;
+                font-size: 15px;
+                color: #4b4655;
+                border: 0;
+                box-shadow: none;
+                padding: 9px 15px 8px;
+
+                &:hover {
+                    background-color: #cdbdd8;
+                    color: #4b4655;
+                }
+            }
+
+        }
+    }
+}
+
+.api-error-banner {
+    background-color: rgba(247, 54, 74, 0.1);
+    border: 1px solid rgba(255, 107, 122, 0.35);
+    color: #fc041d;
+    margin-block: 20px;
+    text-align: center;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 11px;
+    animation: errorSlideIn 0.25s ease;
+}
+
+@keyframes errorSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cardUser {
+    background-color: #fffdfd;
+    color: #4b4655;
+    border-radius: 10px;
+    position: relative;
+
+    @include responsive(350) {
+        width: 290px;
+        margin: auto;
+    }
+
+    &::before {
+        @include createEle(15px, 15px);
+        @include position($t: 10px, $l: 10px);
+        border-radius: 100%;
+        background: radial-gradient(circle at 35% 30%, #fff, #cdbdd8);
+    }
+
+    .head {
+        border-bottom: 1px solid #fffdfd;
+
+        h2 {
+            font-size: 19px;
+        }
+    }
+
+    &:hover {
+        .head img {
+            transform: scale(1.08) rotate(-3deg);
+        }
+    }
+}
+
+.imgUser {
+    width: 60px;
+    border-radius: 50%;
+    border: 3px solid #eef1f5;
+    outline: 1px solid rgba(27, 36, 48, 0.12);
+    outline-offset: 3px;
+    background: #eef1f5;
+    transition: all .3s;
+}
+
+.dropdown-menu {
+    background-color: #fffdfd;
+    @include position ($t: 100%, $l: 50%, $z: 1000);
+    transform: translateX(-50%);
+    @include area($w: 100%);
+
+
+    a {
+    color: #4b4655;
+        transition: all .3s;
+
+        &.active,
+        &:hover {
+    background-color: #dce9df;
+    color: #4b4655;
+        }
+    }
+}
+
+.label {
+    font-weight: 700;
+}
+
+.pagination {
+    li {
+        button {
+            position: relative;
+            border: 1px solid #fffdfd;
+            background-color: #fffdfd;
+            padding: 10px 20px 9px;
+            height: fit-content;
+            color: #4b4655;
+            transition: all .3s;
+            font-weight: 600;
+            font-size: 14px;
+
+            &.disabled {
+                opacity: 0.5;
+                background-color: #f0edf4;
+                color: #777080;
+                cursor: none;
+            }
+
+            &:focus {
+                box-shadow: none;
+            }
+
+            &:hover,
+            &.active {
+                background-color: #cdbdd8;
+                color: #4b4655;
+                border-color: #fffdfd;
+            }
+        }
+    }
+}
+
+.navigation {
+    overflow-x: auto;
+    padding-inline: 10px;
+
+    &::-webkit-scrollbar {
+        width: 0;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: transparent;
+    }
+
+    ul {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+    }
+}
+
+.password_icon {
+    i {
+        @include position($t: 50%, $r: 10px, $z: 10);
+        transform: translateY(-50%);
+        color: #a895b6;
+        cursor: pointer;
+    }
+}

@@ -1,0 +1,98 @@
+
+#Login {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #FDF8F7;
+}
+
+#Login .content {
+  width: 30%;
+  margin: auto;
+  background-color: #FFFCFB;
+  border-radius: 22px;
+  border: 1px solid #F0E5EB;
+  box-shadow: 0 15px 40px rgba(191, 175, 201, 0.13);
+  padding: 38px 36px 34px;
+  position: relative;
+}
+
+@media (max-width: 1300px) {
+  #Login .content {
+    width: 350px;
+    padding: 38px 30px 34px;
+  }
+}
+
+@media (max-width: 370px) {
+  #Login .content {
+    width: 90%;
+    padding: 30px 22px;
+  }
+}
+
+#Login .content::before {
+  content: "";
+  display: block;
+  width: 13px;
+  height: 13px;
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #EADCE8;
+  border-radius: 50%;
+}
+
+#Login .content form label {
+  color: #796D7D;
+  font-weight: 600;
+}
+
+#Login .content form input {
+  border: 1px solid #F0E5EB;
+  border-radius: 12px;
+  background-color: #FFFEFE;
+  color: #796D7D;
+  box-shadow: none;
+  padding: 11px 14px;
+  transition: 0.3s ease;
+}
+
+#Login .content form input:focus {
+  border-color: #CDBDD8;
+  box-shadow: 0 0 0 3px rgba(205, 189, 216, 0.18);
+  outline: none;
+}
+
+#Login .content form button.btn {
+  background-color: #CDBDD8;
+  color: #4b4655;
+  border: none;
+  border-radius: 12px;
+  padding: 11px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+#Login .content form button.btn:hover {
+  background-color: #B9A5C8;
+  transform: translateY(-2px);
+}
+
+#Login .content p {
+  font-weight: 500;
+  font-size: 14px;
+  color: #A397A3;
+}
+
+#Login .content p a {
+  text-decoration: none;
+  color: #B99BB8;
+  font-weight: 700;
+  transition: 0.3s ease;
+}
+
+#Login .content p a:hover {
+  color: #967A9A;
+}
